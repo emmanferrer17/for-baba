@@ -1035,7 +1035,7 @@
       </div>
 
       <button class="unlock-btn" id="unlock-btn">Open Letter</button>
-      <p class="hint-text">Hint: The password is <strong>love</strong></p>
+      <p class="hint-text">Clue: <strong>DATE</strong></p>
     </section>
 
 
@@ -1260,7 +1260,7 @@
      ======================================================== -->
   <script>
     // Configuration
-    const CORRECT_PASSWORD = "love";
+    const CORRECT_PASSWORD = "020726";
 
     // Set current date dynamically in letter
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
@@ -1275,13 +1275,6 @@
     const musicBtn = document.getElementById('music-btn');
     const musicStatus = document.getElementById('music-status');
     const musicWaves = document.getElementById('music-waves');
-
-    // TEMPORARY: Auto-unlock for preview. Delete/comment this block to restore password gate:
-    passwordGate.style.display = 'none';
-    mainContent.classList.add('visible');
-    musicBtn.classList.add('visible');
-    lazyLoadImages();
-    initCanvas();
 
     // 1. Password Verification & Unlock Sequence
     function attemptUnlock() {
