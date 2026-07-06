@@ -1500,6 +1500,22 @@
     const bgMusic = document.getElementById('bg-music');
     let isPlaying = false;
 
+    // Diagnostic event listeners to surface media errors directly in the button status
+    bgMusic.addEventListener('error', (e) => {
+      const err = bgMusic.error;
+      let msg = "Unknown Error";
+      if (err) {
+        switch (err.code) {
+          case err.MEDIA_ERR_ABORTED: msg = "Aborted"; break;
+          case err.MEDIA_ERR_NETWORK: msg = "Network Error"; break;
+          case err.MEDIA_ERR_DECODE: msg = "Decode Error"; break;
+          case err.MEDIA_ERR_SRC_NOT_SUPPORTED: msg = "Src Not Supported"; break;
+        }
+      }
+      console.error("Audio Element Error:", msg, err);
+      musicStatus.textContent = "Error: " + msg;
+    });
+
     function startMusic() {
       if (isPlaying) return;
       bgMusic.volume = 0.5;
@@ -1509,10 +1525,7 @@
         musicStatus.textContent = "Playing Music";
       }).catch(err => {
         console.error("Audio play failed:", err);
-        musicStatus.textContent = "Click to Play";
-        if (err.name !== "NotAllowedError") {
-          musicStatus.textContent = "Play Error";
-        }
+        musicStatus.textContent = "Error: " + err.name;
       });
     }
 
