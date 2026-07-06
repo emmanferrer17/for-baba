@@ -1281,6 +1281,9 @@
       const enteredVal = passwordInput.value.trim().toLowerCase();
 
       if (enteredVal === CORRECT_PASSWORD) {
+        // Start the music immediately to satisfy the browser's user gesture requirement
+        startMusic();
+
         // Play envelope unlock animation
         envelopeWrapper.classList.add('open');
         passwordInput.classList.remove('shake');
@@ -1302,9 +1305,6 @@
 
             // Start heart floating canvas
             initCanvas();
-
-            // Auto start ambient lofi track (if supported by context)
-            startMusic();
           }, 600);
         }, 1200);
 
