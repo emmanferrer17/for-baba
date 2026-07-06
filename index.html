@@ -1266,6 +1266,10 @@
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
     document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', options);
 
+    // Audio elements (declared early to avoid hoisting Temporal Dead Zone issues)
+    const bgMusic = document.getElementById('bg-music');
+    let isPlaying = false;
+
     // Domestic elements
     const passwordGate = document.getElementById('password-gate');
     const mainContent = document.getElementById('main-content');
@@ -1447,7 +1451,7 @@
       animate();
     }
 
-    // Tap to burst hearts
+    // Tap to burst hearts (guarded in case button is removed)
     const heartBtn = document.getElementById('tap-heart-btn');
     const counterDisplay = document.getElementById('counter-display');
     let heartCount = 0;
@@ -1460,14 +1464,16 @@
         clientY = e.clientY;
 
         // If clicking the central heart button specifically, position the burst above it
-        if (e.currentTarget === heartBtn) {
+        if (heartBtn && e.currentTarget === heartBtn) {
           const rect = heartBtn.getBoundingClientRect();
           clientX = rect.left + rect.width / 2;
           clientY = rect.top + rect.height / 2;
 
           // Increment button stats counter
           heartCount++;
-          counterDisplay.textContent = `Hearts shared: ${heartCount}`;
+          if (counterDisplay) {
+            counterDisplay.textContent = `Hearts shared: ${heartCount}`;
+          }
         }
       }
 
@@ -1478,7 +1484,9 @@
       }
     }
 
-    heartBtn.addEventListener('click', burstHearts);
+    if (heartBtn) {
+      heartBtn.addEventListener('click', burstHearts);
+    }
     window.addEventListener('click', (e) => {
       // Allow general click screen bursts, but not when clicking on interactive forms
       if (
@@ -1487,7 +1495,7 @@
         e.target.tagName !== 'A' &&
         !e.target.closest('.reason-card') &&
         !e.target.closest('.polaroid-card') &&
-        e.target !== heartBtn
+        (!heartBtn || e.target !== heartBtn)
       ) {
         burstHearts(e);
       }
@@ -1497,8 +1505,6 @@
     // ========================================================
     // 7. BACKGROUND MUSIC (bgm.mp3)
     // ========================================================
-    const bgMusic = document.getElementById('bg-music');
-    let isPlaying = false;
 
     // Diagnostic event listeners to surface media errors directly in the button status
     bgMusic.addEventListener('error', (e) => {
