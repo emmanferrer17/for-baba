@@ -757,7 +757,8 @@
     /* Vertical scroll view */
     .gallery-viewport {
       width: 100%;
-      height: 760px; /* Calculates to show exactly a maximum of 3 polaroids at once */
+      height: 760px;
+      /* Calculates to show exactly a maximum of 3 polaroids at once */
       overflow-y: auto;
       overflow-x: hidden;
       scroll-behavior: smooth;
@@ -795,9 +796,11 @@
     /* Polaroid Frames */
     .polaroid-card {
       flex: 0 0 auto;
-      width: 260px; /* Enlarge width */
+      width: 260px;
+      /* Enlarge width */
       background: white;
-      padding: 12px 12px 24px 12px; /* Compact padding */
+      padding: 12px 12px 24px 12px;
+      /* Compact padding */
       border-radius: 4px;
       box-shadow: var(--shadow-polaroid);
       display: flex;
@@ -833,7 +836,8 @@
 
     .polaroid-img-wrapper {
       width: 100%;
-      height: 200px; /* Enlarge height to fit faces and avoid heavy cropping */
+      height: 200px;
+      /* Enlarge height to fit faces and avoid heavy cropping */
       overflow: hidden;
       border-radius: 2px;
       background: #f0f0f0;
@@ -988,6 +992,178 @@
       opacity: 0.75;
       font-weight: 500;
     }
+
+    /* ========================================================
+       LETTER SELECTION SCREEN
+       ======================================================== */
+    .letter-selection {
+      width: 100%;
+      max-width: 700px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .letter-selection.visible {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-selection-title {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--color-wine);
+      font-style: italic;
+      text-align: center;
+    }
+
+    .letter-selection-subtitle {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: -20px;
+    }
+
+    .letter-tiles {
+      display: flex;
+      gap: 28px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .letter-tile {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 179, 193, 0.45);
+      border-radius: 20px;
+      padding: 36px 32px;
+      width: 280px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-medium);
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 179, 193, 0.18) 0%, rgba(255, 133, 161, 0.08) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .letter-tile:hover::before {
+      opacity: 1;
+    }
+
+    .letter-tile:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 45px rgba(201, 24, 74, 0.2);
+      border-color: var(--color-rose-med);
+    }
+
+    .letter-tile-icon {
+      font-size: 2.8rem;
+      line-height: 1;
+    }
+
+    .letter-tile-date {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-rose-deep);
+    }
+
+    .letter-tile-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--color-wine);
+      font-style: italic;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .letter-tile-cta {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-rose-deep);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .letter-tile-cta svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--color-rose-deep);
+      transition: transform 0.3s ease;
+    }
+
+    .letter-tile:hover .letter-tile-cta svg {
+      transform: translateX(4px);
+    }
+
+    /* Back button inside each letter view */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 179, 193, 0.5);
+      border-radius: 30px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-rose-deep);
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition-smooth);
+      margin-bottom: 30px;
+      align-self: flex-start;
+    }
+
+    .back-btn:hover {
+      background: white;
+      transform: translateX(-3px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    /* Second letter page */
+    .main-content-2 {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .main-content-2.visible {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 
@@ -1040,7 +1216,39 @@
 
 
     <!-- ========================================================
-       2. MAIN CONTENT (UNLOCKED STATE)
+       1.5. LETTER SELECTION SCREEN
+       ======================================================== -->
+    <section class="letter-selection" id="letter-selection">
+      <h2 class="letter-selection-title">Letters for You ♡</h2>
+      <p class="letter-selection-subtitle">Choose a letter to open...</p>
+      <div class="letter-tiles">
+        <!-- Tile 1 -->
+        <div class="letter-tile" id="tile-letter-1" role="button" tabindex="0" aria-label="Open Letter 1">
+          <div class="letter-tile-icon">💌</div>
+          <span class="letter-tile-date">July 7, 2026</span>
+          <div class="letter-tile-title">My Dearest, Baba...</div>
+          <div class="letter-tile-cta">Read letter
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+            </svg>
+          </div>
+        </div>
+        <!-- Tile 2 -->
+        <div class="letter-tile" id="tile-letter-2" role="button" tabindex="0" aria-label="Open Letter 2">
+          <div class="letter-tile-icon">💌</div>
+          <span class="letter-tile-date" id="tile-2-date"></span>
+          <div class="letter-tile-title">I wish for the best</div>
+          <div class="letter-tile-cta">Read letter
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+       2. MAIN CONTENT — LETTER 1
        ======================================================== -->
     <main class="main-content" id="main-content">
 
@@ -1175,14 +1383,16 @@
             <!-- Polaroid 12 -->
             <div class="polaroid-card">
               <div class="polaroid-img-wrapper">
-                <img data-src="images/635105468_1218197370471434_4591187593741107703_n.jpg" alt="Moment 12" class="gallery-img">
+                <img data-src="images/635105468_1218197370471434_4591187593741107703_n.jpg" alt="Moment 12"
+                  class="gallery-img">
               </div>
             </div>
 
             <!-- Polaroid 13 -->
             <div class="polaroid-card">
               <div class="polaroid-img-wrapper">
-                <img data-src="images/640532270_2347111132381328_4480013233698997533_n.jpg" alt="Moment 13" class="gallery-img">
+                <img data-src="images/640532270_2347111132381328_4480013233698997533_n.jpg" alt="Moment 13"
+                  class="gallery-img">
               </div>
             </div>
 
@@ -1244,6 +1454,72 @@
       </footer>
     </main>
 
+    <!-- ========================================================
+       3. MAIN CONTENT — LETTER 2
+       ======================================================== -->
+    <main class="main-content-2" id="main-content-2">
+      <button class="back-btn" id="back-btn-2" aria-label="Back to letter selection">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z" fill="currentColor" />
+        </svg>
+        Back
+      </button>
+      <div class="letter-layout">
+        <article class="letter-card">
+          <header class="letter-header">
+            <time class="date" id="letter2-date"></time>
+            <h2>I wish for the best</h2>
+          </header>
+          <div class="letter-body">
+            <p>Hindi dapat ito ang content ng message na 'to. Ang totoo, farewell letter dapat ang isusulat ko, pero
+              dahil hindi naman 'yun natuloy, hindi na rin iyon ang gusto kong sabihin ngayon.</p>
+            <p>Gusto ko lang balikan kung paano at bakit ko nasabi na ayaw ko na.</p>
+            <p>One thing's for sure: nabigla ako. Pero hindi ibig sabihin no'n na hindi totoo ang naramdaman ko. Nabigla
+              lang talaga ako sa tindi ng emosyon na naramdaman ko noong mga oras na 'yon. I had never felt that way
+              before. Para bang bigla akong nagkaroon ng clarity sa mga bagay na ayaw ko, sa mga bagay na gusto kong
+              mabago, at sa mga bagay na matagal ko nang kinikimkim. At dahil doon, nagkaroon ako ng matinding urge na
+              ilabas ang salitang "ayaw ko na" at iba pang masasakit na salita.</p>
+            <p>At oo, lumabas nga sila.</p>
+            <p>Pero sa kabila no'n, hindi naman talaga iyon ang gusto kong mangyari. Gusto kong ilabas ang sakit at
+              bigat na nararamdaman ko, pero hindi ko naman talaga gustong sumuko. Kasi sa mismong sandaling iyon,
+              naalala ko kung paano tayo nagsimula.</p>
+            <p>Naalala ko 'yung pasimple mong paghawak sa daliri ko. Naalala ko 'yung pagsandal natin sa isa't isa.
+              Hanggang sa dumating tayo sa puntong pareho na tayong aware sa nararamdaman natin para sa isa't isa.
+              Naalala ko 'yung halos araw-araw nating pagtambay sa Market-Market, 'yung halos araw-araw tayong kumakain
+              ng fries, pati na rin 'yung mga oras na nagpapalipas lang tayo ng panahon sa 7/11.</p>
+            <p>Naalala ko lahat.</p>
+            <p>At kasabay no'n, na-miss ko rin lahat.</p>
+            <p>At that moment, doon ko na-realize na mas lamang pala ang pangungulila ko sa dating tayo kaysa sa
+              kagustuhan kong matapos ang lahat. Naalala ko kung gaano kita kamahal, baby.</p>
+            <p>Naalala ko na gusto pala kitang makasama sa pagtanda. Gusto kitang pakasalan. Gusto kong mag-alaga tayo
+              ng aso nang magkasama. Gusto kong bumuo tayo ng pamilya. At alam kong hindi ko mararanasan ang lahat ng
+              iyon kung pipiliin kong tumigil.</p>
+            <p>Pero kahit gano'n, naiintindihan ko kung bakit nahirapan kang makita sa akin ang kagustuhan kong
+              manatili. Naiintindihan ko kung bakit pakiramdam mo ay hindi kita ipinaglaban sa paraan na gusto mong
+              maramdaman.</p>
+            <p>And I'm sorry.</p>
+            <p>Sorry dahil mahina ako sa mga pagkakataong gano'n. Hindi ko kayang malamangan agad ang tampo, lungkot, at
+              sakit na nararamdaman ko tuwing nagtatalo tayo. At dahil doon, hindi ko naipakita sa'yo kung gaano kita
+              kagustong piliin at ipaglaban.</p>
+            <p>I'm sorry dahil hindi mo deserve maranasan ang bersyon kong iyon.</p>
+            <p>At sorry rin kung pakiramdam mo, puro "sorry" na lang ang naibibigay ko sa tuwing dumadating tayo sa
+              ganitong sitwasyon. Pero sana, sa kabila ng lahat, magtiwala ka pa rin sa atin at sa akin.</p>
+            <p>Aasahan ko ang pagbabagong sinabi mo, at sana asahan mo rin na patuloy akong magbabago para sa atin—hindi
+              dahil napipilitan ako, kundi dahil mahal kita at naniniwala pa rin ako sa kung anong meron tayo.</p>
+            <p>Pasensya ka na sa lahat, baby.</p>
+            <p>Mahal na mahal pa rin kita.</p>
+          </div>
+          <div class="letter-signature">
+            <span class="closing">Yours always,</span>
+            <span class="name">Beautiful Boy</span>
+          </div>
+        </article>
+      </div>
+      <footer>
+        <p>Made with love, always & forever.</p>
+      </footer>
+    </main>
+
   </div>
 
   <!-- Lightbox Overlay for Image Zoom -->
@@ -1262,9 +1538,10 @@
     // Configuration
     const CORRECT_PASSWORD = "020726";
 
-    // Set current date dynamically in letter
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', options);
+    // Hardcoded dates for both letters
+    document.getElementById('current-date').textContent = 'July 7, 2026';
+    document.getElementById('letter2-date').textContent = 'August 3, 2026';
+    document.getElementById('tile-2-date').textContent = 'August 3, 2026';
 
     // Audio elements (declared early to avoid hoisting Temporal Dead Zone issues)
     const bgMusic = document.getElementById('bg-music');
@@ -1280,48 +1557,74 @@
     const musicStatus = document.getElementById('music-status');
     const musicWaves = document.getElementById('music-waves');
 
+    // Elements
+    const letterSelection = document.getElementById('letter-selection');
+    const mainContent2 = document.getElementById('main-content-2');
+    const backBtn2 = document.getElementById('back-btn-2');
+
+    // Helper: hide all views
+    function hideAllViews() {
+      mainContent.classList.remove('visible');
+      mainContent.style.display = 'none';
+      mainContent2.classList.remove('visible');
+      mainContent2.style.display = 'none';
+      letterSelection.classList.remove('visible');
+      letterSelection.style.display = 'none';
+    }
+
+    function showSelection() {
+      hideAllViews();
+      letterSelection.style.display = 'flex';
+      requestAnimationFrame(() => { letterSelection.classList.add('visible'); });
+    }
+
+    function showLetter1() {
+      hideAllViews();
+      mainContent.style.display = 'flex';
+      requestAnimationFrame(() => {
+        mainContent.classList.add('visible');
+        lazyLoadImages();
+      });
+    }
+
+    function showLetter2() {
+      hideAllViews();
+      mainContent2.style.display = 'flex';
+      requestAnimationFrame(() => { mainContent2.classList.add('visible'); });
+    }
+
+    // Letter tile clicks
+    document.getElementById('tile-letter-1').addEventListener('click', showLetter1);
+    document.getElementById('tile-letter-1').addEventListener('keydown', e => { if (e.key === 'Enter') showLetter1(); });
+    document.getElementById('tile-letter-2').addEventListener('click', showLetter2);
+    document.getElementById('tile-letter-2').addEventListener('keydown', e => { if (e.key === 'Enter') showLetter2(); });
+    backBtn2.addEventListener('click', (e) => { e.stopPropagation(); showSelection(); });
+
     // 1. Password Verification & Unlock Sequence
     function attemptUnlock() {
       const enteredVal = passwordInput.value.trim().toLowerCase();
 
       if (enteredVal === CORRECT_PASSWORD) {
-        // Start the music immediately to satisfy the browser's user gesture requirement
         startMusic();
-
-        // Play envelope unlock animation
         envelopeWrapper.classList.add('open');
         passwordInput.classList.remove('shake');
-
-        // Disable inputs during transition
         passwordInput.disabled = true;
         unlockBtn.disabled = true;
 
-        // Fade out login page, then display main letter
         setTimeout(() => {
           passwordGate.classList.add('hidden');
-
           setTimeout(() => {
-            mainContent.classList.add('visible');
             musicBtn.classList.add('visible');
-
-            // Trigger image lazy-loading
-            lazyLoadImages();
-
-            // Start heart floating canvas
             initCanvas();
+            showSelection();
           }, 600);
         }, 1200);
 
       } else {
-        // Fail: trigger shake animation
         passwordInput.classList.add('shake');
         passwordInput.value = '';
         passwordInput.focus();
-
-        // Remove shake after animation completes
-        setTimeout(() => {
-          passwordInput.classList.remove('shake');
-        }, 400);
+        setTimeout(() => { passwordInput.classList.remove('shake'); }, 400);
       }
     }
 
